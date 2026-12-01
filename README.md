@@ -152,7 +152,8 @@ Win32 API(`BeginUpdateResource` / `UpdateResource` / `EndUpdateResource`)를 직
 > This program was created with AutoIt. Some antivirus programs may incorrectly detect it as a virus.  
 > 본 프로그램은 AutoIt으로 제작되었습니다. 일부 백신이 바이러스로 오진할 수 있습니다.
 
-**File Checksum (SHA-256):** `4c10ab1f169a1f1a9d4d2e213ea2ade0bf074dd6e7dbeccb4c04dbb139b0a7b8`
+**File Checksum (SHA-256):** `4c10ab1f169a1f1a9d4d2e213ea2ade0bf074dd6e7dbeccb4c04dbb139b0a7b8`  
+**Archive Password (False-positive prevention) :** `miiime.com`  
 
 ---
 
