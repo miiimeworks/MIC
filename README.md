@@ -1,6 +1,6 @@
 # MIIIME Icon Changer (MIC™)
 
-MIIIMEIconChanger · 미메아이콘체인저
+MIIIMEChanger · 미메체인저 · ミメチェンジャー
 
 ![OS](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows&style=flat-square)
 [![Language](https://img.shields.io/badge/Language-AutoIt-orange?logo=autoit&style=flat-square)](https://www.autoitscript.com/site/)
