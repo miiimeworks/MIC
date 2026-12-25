@@ -17,7 +17,7 @@ Icons are extracted via Win32 API; icon replacement works based on ResourceHacke
 아이콘 추출은 Win32 API로, 아이콘 교체는 ResourceHacker를 기반으로 작동합니다.
 
 <br>
-<img width="475" height="180" alt="001" src="https://github.com/miiimeworks/MIC/blob/main/Preview/001.png?raw=true" style="margin-top: 20px; margin-bottom: 20px;">  
+<img width="475" height="174" alt="001" src="https://github.com/miiimeworks/MIC/blob/main/Preview/001.png?raw=true" style="margin-top: 20px; margin-bottom: 20px;">  
 <br>
 
 ---
