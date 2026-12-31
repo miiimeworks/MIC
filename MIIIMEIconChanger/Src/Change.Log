@@ -1,0 +1,79 @@
+2.3.1.4
+- [CHANGE] ResourceHacker 내부 경로를 App\ResourceHacker 에서 Bin\ResourceHacker 로 변경
+- [CHANGE] {_MIIIMEEnv}, {_MIIIMEBin} 매크로 추가
+- [CHANGE] [Directories] ResourceHackerDir 추가 (기본 {_MIIIMEBin}\ResourceHacker)
+
+2.3.1.0
+- [FIX]    긴 메시지가 메시지 창에서 잘릴 수 있던 문제: 글 길이에 맞춰 창 높이가 늘어남 (_MsgBox_FitText 추가)
+- [CHANGE] 메시지 창을 열 때 버튼 포커스 테두리가 보이지 않음 (OK 창은 Enter / Esc 로 닫힘)
+
+2.3.0.0
+- [CHANGE] 아이콘 추출 로직 전면 교체 (ResourceHacker 의존 제거, Win32 API 직접 추출).
+           · EnumResourceNamesW(RT_GROUP_ICON)로 아이콘 그룹 ID/이름을 즉시 열거 (수 ms).
+           · GRPICONDIR + RT_ICON 데이터로 .ico 직접 조립 (_SaveIconGroup).
+- [CHANGE] Light/Deep 모드, -action list 조회, 브루트포스 폴백 전부 삭제.
+           · INI ExtractionMode, DeepModeGap 키 삭제 / GUI DeepMode 체크박스 삭제 (하위호환 없음).
+- [FIX]    성공 판정을 "파일 존재 여부"에서 "API 반환값"으로 변경 (이전 실행 결과물을 성공으로 오판하던 버그).
+- [INFO]   추출 시 ResourceHacker 존재 검사 불필요. RH 는 아이콘 교체에서만 사용.
+- [INFO]   열거 순서(문자열 이름 → 숫자 ID 오름차순)가 곧 "첫 번째 아이콘" 기준.
+
+2.2.2.0
+- [CHANGE] ChangeProductName 기능 추가.
+           · [Options] ChangeProductName INI 키 연동 (0/1).
+           · GUI 체크박스($Chk_ProdName) 추가 — Description 체크박스 우측 배치.
+           · _PatchProductName() 함수 신규 도입 (_PatchFileDescription 과 동일 구조, ProductName 마커 사용).
+           · $bDoProd 플래그로 독립 실행 (아이콘/Description 결과와 무관).
+- [CHANGE] 결과 메시지 형식 변경: [Change Success] / [Change Failed] 섹션으로 구조화.
+           · 해당 항목만 표시 (성공 항목만 있으면 [Change Failed] 섹션 생략, 반대도 동일).
+- [CHANGE] $lbl_Status 텍스트를 새 항목 조합에 맞게 갱신.
+
+2.2.1.0
+- [FIX]    아이콘 실패 시 Description 패치 기회가 없던 문제: 아이콘 실패 후에도 Description 패치를 독립적으로 실행.
+           · 기존: 아이콘 교체 실패 시 ContinueLoop → Description 패치 기회 없음.
+- [CHANGE] 결과 메시지를 8가지 조합으로 완전 분기.
+           · Icon only      OK          → "Icon changed successfully."
+             Icon only      FAIL        → "Failed to change icon."
+             Desc only      OK          → "Description updated successfully."
+             Desc only      FAIL        → "Description update failed."
+             Icon + Desc    OK / OK     → "Icon and Description changed successfully."
+             Icon + Desc    OK / FAIL   → Partial: "Icon OK / Description failed."
+             Icon + Desc    FAIL / OK   → Partial: "Icon failed / Description updated."
+             Icon + Desc    FAIL / FAIL → "Icon and Description both failed."
+- [FIX]    $bIconOK 초기값 True → False 로 수정 (미실행 시 성공 오판 방지).
+
+2.2.0.0
+- [CHANGE] ICO 미지정 상태에서 Change Description 단독 실행 지원.
+           · 기존: ICO 없으면 무조건 에러 → 종료.
+           · 변경: ICO 없고 ChangeDescription=1 이면 Description만 패치 후 완료.
+           · ICO 없고 ChangeDescription=0 이면 "Nothing to do" 경고.
+- [CHANGE] 성공 메시지 3종 분기.
+           · 아이콘만 교체 → "Icon changed successfully."
+           · Description만 변경 → "Description updated successfully."
+           · 아이콘 + Description → "Icon and Description changed successfully."
+           · 아이콘 OK / Desc 실패 → WARN 메시지로 부분 성공 안내.
+- [CHANGE] ICO 교체 시에만 RH 존재 여부 검사 (Desc 단독 실행 시 RH 불필요).
+- [CHANGE] $bDoIcon / $bDoDesc 플래그로 로직 명시적 분리.
+- [FIX]    Change Description 이 RH 방식에서 조용히 실패하던 문제: Win32 API 직접 패치로 구현 방식 전면 교체.
+           · RH 는 -res 에 .rc 텍스트를 받지 못함 (-res 는 바이너리 전용) → addoverwrite 가 조용히 실패.
+           · _PatchFileDescription() 함수 신규 도입:
+             Step1: LoadLibraryEx(LOAD_LIBRARY_AS_DATAFILE) + FindResource/LoadResource/LockResource
+                    → VERSIONINFO 바이너리 획득
+             Step2: UTF-16LE 이진 마커("FileDescription\0") 탐색
+             Step3: 값 영역을 새 이름으로 in-place 덮어쓰기 (기존 값 길이 범위 내)
+             Step4: BeginUpdateResource → UpdateResource(RT_VERSION,1,0x0409) → EndUpdateResource
+           · 외부 툴·임시 파일 불필요, 순수 Win32 API DllCall 처리.
+           · 각 Step 결과를 DEBUG 로그로 기록하여 진단 가능.
+
+2.0.9.0
+- [CHANGE] Change Description 기능 추가 (RH 기반, 2.1.0.0 에서 Win32 API 방식으로 교체됨).
+           · [Options] ChangeDescription INI 키 연동 (0/1).
+           · GUI 체크박스($Chk_Desc) 추가 — DeepMode 체크박스 하단 배치.
+           · 창 높이 150 → 175 로 조정.
+
+2.0.8.0
+- [CHANGE] 중복된 #Region 블록(2번째) 삭제.
+- [CHANGE] _Extract_Light() 데드코드 함수 삭제.
+- [CHANGE] _Log() 내부 불필요한 $g_iLogLevel > 1 가중치 블록 제거 및 로직 단순화.
+- [FIX]    INI 초기 생성값 ExtractMethod "1" → "2", BackupBeforeChange "0" → "1" 로 INI 파일 기본값과 일치.
+- [INFO]   체크박스($Chk_Deep) 관련 주석 불일치 정리 (체크박스 방식으로 명확히 통일).
+- [INFO]   _RH_GetIconGroupIDs() 헤더 배열 주석에 대소문자 정규화 처리 명시.

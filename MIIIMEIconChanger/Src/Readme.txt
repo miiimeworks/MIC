@@ -13,8 +13,13 @@ Icons are extracted via Win32 API; icon replacement works based on ResourceHacke
 ========================================================================
 
 1. Setup
-   - Download [ResourceHacker] and place it in the App/ResourceHacker/ path. (Required for icon replacement only)
-   - [ResourceHacker]를 다운받아 App/ResourceHacker/ 경로에 배치. (아이콘 교체에만 필요)
+   - Download [ResourceHacker] and place it in _MIIIMEBin/ResourceHacker/ (shared) or Bin/ResourceHacker/. (Required for icon replacement only)
+   - [ResourceHacker]를 다운받아 _MIIIMEBin/ResourceHacker/(공용) 또는 Bin/ResourceHacker/ 에 배치. (아이콘 교체에만 필요)
+
+   [Directories]
+   _MIIIMEEnvDir=..\_MIIIME\_MIIIMEEnv|_MIIIME\_MIIIMEEnv|..\_MIIIMEEnv|..\..\_MIIIMEEnv
+   _MIIIMEBinDir=..\_MIIIME\_MIIIMEBin|_MIIIME\_MIIIMEBin|..\_MIIIMEBin|..\..\_MIIIMEBin
+   ResourceHackerDir={_MIIIMEBin}\ResourceHacker
    
 ========================================================================
 2. Directory Structure 
@@ -24,7 +29,7 @@ MIIIMEIconChanger
  │
  ├─ MIIIMEIconChanger2.exe 		# Executable /  실행 파일
  ├─ MIIIMEIconChanger2.ini		# Configuration /  설정 파일
- ├─ App/                  			# Core Files  / 핵심 파일
+ ├─ Bin/                  			# Core Files  / 핵심 파일
  │     └─ ResourceHacker/ 		# ResourceHacker.exe / 리소스해커
  └─ Set/                       			# Original.ini (optional) / 원본 설정 파일 (선택)
 
@@ -37,14 +42,14 @@ MIIIMEIconChanger
 3. Click the **[Replace Icon]** button.  
 4. After the process is complete, verify the newly created **"_backup.exe"** file. 
 * You can input both the executable and icon files by dragging and dropping them directly into the GUI window.  
-* The ResourceHacker executable must be present in the `[App\ResourceHacker]` folder to replace icons. (Not required for extraction)
+* The ResourceHacker executable must be present in the `ResourceHackerDir` or `[Bin\ResourceHacker]` folder to replace icons. (Not required for extraction)
 
 1. EXE 파일 입력란]에 아이콘을 바꿀 실행 파일을 선택하거나 드래그.  
 2. ICO 파일 입력란]에 적용할 새로운 아이콘 파일을 선택.  
 3. [아이콘 교체 실행] 버튼을 클릭.  
 4. 작업 완료 후 생성된 "_backup.exe" 파일을 확인.  
 * 실행 파일과 아이콘 파일을 GUI 창으로 직접 드래그 앤 드롭하여 입력할 수 있음.
-* 아이콘 교체를 위해서는 [App\ResourceHacker] 폴더 내에 실행 파일이 반드시 존재해야 함. (추출에는 불필요)
+* 아이콘 교체를 위해서는 ResourceHackerDir 또는 [Bin\ResourceHacker] 폴더 내에 실행 파일이 반드시 존재해야 함. (추출에는 불필요)
 
 ========================================================================
 [Technical Notes]
@@ -94,4 +99,4 @@ This is a private project. No technical support is provided.
 Developer	: MIIIME 
 Website		: https://www.miiime.com 
 GitHub		: @miiimeworks 
-Update		: 2026.10.30
+Update		: 2026.12.31
